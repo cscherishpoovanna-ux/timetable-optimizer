@@ -1,0 +1,329 @@
+/* =====================================================
+   PREMIUM GLOBAL VARIABLES
+===================================================== */
+
+:root {
+  --chart-purple: #6366f1;
+  --chart-blue: #60a5fa;
+  --chart-green: #22c55e;
+
+  --radius-lg: 22px;
+  --radius-md: 14px;
+
+  --sidebar-width: 260px;
+  --sidebar-expanded-width: 260px;
+  --sidebar-collapsed-width: 90px;
+}
+
+/* =====================================================
+   GLOBAL RESET
+===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--page-bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* =====================================================
+   THEME VARIABLES
+===================================================== */
+
+.light-theme {
+  --page-bg: #eef2ff;
+  --card-bg: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-soft: #cbd5e1;
+}
+
+.dark-theme {
+  --page-bg: #020617;
+  --card-bg: rgba(15,23,42,0.75);
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --border-soft: #1e293b;
+}
+
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+
+.layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--page-bg);
+}
+
+/* FIXED – PERFECT ALIGNMENT */
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-expanded-width); /* 260px */
+  padding-bottom: 40px;
+  background: var(--page-bg);
+  overflow-y: auto;
+  transition: margin-left 0.28s ease;
+}
+
+/* When sidebar collapses */
+.sidebar-premium.collapsed ~ .main-content {
+  margin-left: var(--sidebar-collapsed-width); /* 90px */
+}
+
+/* =====================================================
+   PAGE CONTENT CENTERING (PREMIUM ALIGNMENT FIX)
+===================================================== */
+
+.page-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 60px;
+}
+
+/* =====================================================
+   SIDEBAR PREMIUM
+===================================================== */
+
+.sidebar-premium {
+  width: var(--sidebar-expanded-width);
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 90;
+  border-radius: 0 28px 28px 0;
+  transition: width 0.28s ease;
+  backdrop-filter: blur(14px);
+}
+
+/* Light mode */
+.light-theme .sidebar-premium {
+  background: rgba(255, 255, 255, 0.9);
+  border-right: 1px solid rgba(148,163,184,0.25);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+}
+
+/* Dark mode */
+.dark-theme .sidebar-premium {
+  background: rgba(15,23,42,0.55);
+  border-right: 1px solid rgba(148,163,184,0.22);
+  box-shadow: 0 0 26px rgba(0,0,0,0.65);
+}
+
+/* Collapse */
+.sidebar-premium.collapsed {
+  width: var(--sidebar-collapsed-width);
+}
+
+/* Sidebar items */
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-size: 15px;
+  color: var(--text-primary);
+  transition: 0.25s ease;
+}
+
+.sidebar-item:hover {
+  transform: translateX(4px);
+  background: rgba(148,163,184,0.15);
+}
+
+.sidebar-item.active {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white !important;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.55);
+}
+
+/* =====================================================
+   TOPBAR PREMIUM
+===================================================== */
+
+.topbar-premium {
+  width: calc(100% - 48px);
+  margin: 20px auto 10px;
+  padding: 18px 24px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  backdrop-filter: blur(14px);
+}
+
+.light-theme .topbar-premium {
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(148,163,184,0.3);
+}
+
+.dark-theme .topbar-premium {
+  background: rgba(15,23,42,0.55);
+  border: 1px solid rgba(148,163,184,0.25);
+}
+
+/* =====================================================
+   GLASS CARD – GLOBAL PREMIUM STYLE
+===================================================== */
+
+.glass-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  padding: 24px;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+}
+
+/* Dark mode glass */
+.dark-theme .glass-card {
+  backdrop-filter: blur(14px);
+  background: rgba(15,23,42,0.55);
+  border-color: rgba(148,163,184,0.25);
+}
+
+/* =====================================================
+   FORMS (LABELS, INPUT, BUTTONS)
+===================================================== */
+
+.premium-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.premium-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  transition: 0.2s ease;
+}
+
+.premium-input:focus {
+  border-color: var(--chart-purple);
+  box-shadow: 0 0 0 2px rgba(99,102,241,0.3);
+}
+
+/* Premium button */
+.premium-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #4f46e5, #3b82f6);
+  color: white;
+  transition: 0.25s ease;
+}
+
+.premium-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+/* =====================================================
+   TABLES (CRUD)
+===================================================== */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+}
+
+.data-table th {
+  padding: 10px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.data-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-primary);
+}
+
+.glow-table tbody tr:hover {
+  background: rgba(148,163,184,0.12);
+}
+
+/* Pill Badge */
+.pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.pill-code {
+  background: rgba(59,130,246,0.18);
+  color: #2563eb;
+}
+
+/* Table buttons */
+.table-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  cursor: pointer;
+}
+
+.table-btn:hover {
+  background: rgba(148,163,184,0.2);
+}
+
+.table-btn.danger {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-page {
+  animation: fadeIn 0.45s ease forwards;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+  .sidebar-premium {
+    display: none;
+  }
+  .main-content {
+    margin-left: 0;
+  }
+  .page-content {
+    padding: 20px;
+  }
+}

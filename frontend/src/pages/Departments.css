@@ -1,0 +1,233 @@
+/* ============================================================
+   PREMIUM DEPARTMENTS PAGE — GLASS + SOFT UI (FINAL VERSION)
+============================================================ */
+
+/* Page container */
+.dept-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+/* -------------------------------
+   PAGE HEADER
+-------------------------------- */
+.premium-header {
+  margin-bottom: 24px;
+}
+
+.premium-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.premium-sub {
+  font-size: 14px;
+  opacity: 0.75;
+  margin-top: 4px;
+  color: var(--text-secondary);
+}
+
+/* -------------------------------
+   UNIVERSAL GLASS CARD
+-------------------------------- */
+.glass-card {
+  padding: 24px;
+  border-radius: 20px;
+  margin: 22px auto;
+  max-width: 900px;
+
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.05);
+
+  transition: 0.25s ease;
+}
+
+.dark-theme .glass-card {
+  background: rgba(30, 41, 59, 0.55);
+  border-color: rgba(148, 163, 184, 0.20);
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.45),
+    0 0 18px rgba(56, 189, 248, 0.25);
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+}
+
+/* -------------------------------
+   FORM GRID
+-------------------------------- */
+.premium-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.premium-form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.full-field {
+  grid-column: 1 / -1;
+}
+
+/* Labels */
+.premium-label {
+  font-size: 13px;
+  opacity: 0.75;
+  color: var(--text-secondary);
+}
+
+/* Inputs */
+.premium-input {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-soft);
+
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.premium-input:focus {
+  border-color: var(--chart-purple);
+  box-shadow: 0 0 0 2px rgba(99,102,241,0.35);
+}
+
+/* -------------------------------
+   BUTTON
+-------------------------------- */
+.premium-btn {
+  margin-top: 18px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  background: linear-gradient(135deg, #4f46e5, #3b82f6);
+  color: #ffffff !important;
+
+  transition: 0.25s ease;
+  box-shadow: 0 12px 26px rgba(59, 130, 246, 0.35);
+}
+
+.premium-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* -------------------------------
+   TABLE WRAPPER
+-------------------------------- */
+.dept-list-card {
+  margin-top: 26px;
+}
+
+/* Header row */
+.dept-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(148,163,184,0.20);
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+/* -------------------------------
+   TABLE STYLING
+-------------------------------- */
+.data-table {
+  width: 100%;
+  margin-top: 18px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table thead th {
+  padding: 12px 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.data-table tbody td {
+  padding: 14px 6px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+/* Hover effect */
+.glow-table tbody tr:hover {
+  background: rgba(148, 163, 184, 0.12);
+}
+
+/* -------------------------------
+   CODE PILL
+-------------------------------- */
+.pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pill-code {
+  background: rgba(37,99,235,0.12);
+  color: #1d4ed8;
+}
+
+/* -------------------------------
+   ACTION BUTTONS
+-------------------------------- */
+.actions-col {
+  display: flex;
+  gap: 10px;
+}
+
+.table-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,0.6);
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-primary);
+  transition: 0.2s ease;
+}
+
+.table-btn:hover {
+  background: rgba(148,163,184,0.2);
+}
+
+.table-btn.danger {
+  border-color: rgba(239, 68, 68, 0.8);
+  color: #ef4444;
+}
+

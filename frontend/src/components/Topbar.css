@@ -1,0 +1,171 @@
+/* ---------------------------------------
+   PREMIUM TOPBAR (Apple Glass Style)
+---------------------------------------- */
+
+.topbar-premium {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  height: 68px;
+
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+  transition: all 0.25s ease;
+}
+
+.dark-theme .topbar-premium {
+  background: rgba(15, 23, 42, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ---------------------------------------
+   LEFT SECTION
+---------------------------------------- */
+
+.topbar-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.topbar-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-heading {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.topbar-role-pill {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 30px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+
+  background: rgba(0, 0, 0, 0.08);
+  color: #334155;
+}
+
+.dark-theme .topbar-role-pill {
+  background: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+}
+
+.topbar-subtext {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.highlight-text {
+  font-weight: 600;
+}
+
+/* ---------------------------------------
+   RIGHT SECTION
+---------------------------------------- */
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------------------------------------
+   MODE + STYLE CHIPS
+---------------------------------------- */
+
+.topbar-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  transition: all 0.22s ease;
+}
+
+.dark-theme .topbar-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+}
+
+.topbar-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.18);
+}
+
+.topbar-chip.secondary {
+  cursor: default;
+  opacity: 0.75;
+}
+
+/* ---------------------------------------
+   SETTINGS BUTTON
+---------------------------------------- */
+
+.topbar-settings-btn {
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #6366f1, #0ea5e9);
+  color: white;
+  border: none;
+
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+  transition: all 0.22s ease;
+}
+
+.topbar-settings-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+/* ---------------------------------------
+   AVATAR
+---------------------------------------- */
+
+.topbar-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1, #3b82f6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+  transition: all 0.22s ease;
+}
+
+.topbar-avatar:hover {
+  transform: translateY(-1px);
+}

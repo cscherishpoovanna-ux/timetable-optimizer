@@ -1,0 +1,18 @@
+/* ===========================
+   GLOBAL LOADING SPINNER
+   =========================== */
+
+.loader {
+  border: 8px solid #e0e0e0;
+  border-top: 8px solid #3f3dff;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spinner 1s linear infinite;
+}
+
+@keyframes spinner {
+  100% {
+    transform: rotate(360deg);
+  }
+}

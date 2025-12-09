@@ -1,0 +1,89 @@
+/* ==========================================================
+   CLASSROOMS — PREMIUM GRID + GLASS UI (Option C)
+========================================================== */
+
+.classrooms-page {
+  animation: fadePageIn 0.45s ease;
+}
+
+/* HEADER */
+.classrooms-page .page-title {
+  font-size: 30px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* GRID ----------------------------------------------------- */
+.classrooms-page .classroom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+  gap: 22px;
+  margin-top: 26px;
+}
+
+/* CARD ----------------------------------------------------- */
+.classroom-card {
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(148,163,184,0.28);
+  backdrop-filter: blur(16px);
+  transition: 0.3s ease;
+  box-shadow: 0 12px 32px rgba(14,165,233,0.2);
+  animation: floatIn 0.45s ease;
+}
+
+.dark-theme .classroom-card {
+  background: rgba(30,41,59,0.55);
+}
+
+.classroom-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(14,165,233,0.35);
+}
+
+/* ROOM BADGES -------------------------------------------- */
+.badge-room {
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-weight: 700;
+  color: white;
+}
+
+.badge-room.available {
+  background: #22c55e;
+}
+
+.badge-room.inuse {
+  background: #3b82f6;
+}
+
+.badge-room.maintenance {
+  background: #ef4444;
+}
+
+/* CARD BUTTONS ------------------------------------------- */
+.classroom-actions .table-btn {
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(14,165,233,0.2);
+  color: #0ea5e9;
+  transition: 0.25s ease;
+}
+
+.classroom-actions .table-btn:hover {
+  transform: translateY(-3px);
+}
+
+.classroom-actions .table-btn.danger {
+  background: rgba(239,68,68,0.22);
+  color: #ef4444;
+}
+
+/* ANIMATION */
+@keyframes floatIn {
+  from {opacity:0; transform:translateY(14px);}
+  to {opacity:1; transform:translateY(0);}
+}

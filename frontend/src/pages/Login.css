@@ -1,0 +1,675 @@
+/* =========================================================
+   APPLE SONOMA – ARCTIC BLUE PREMIUM LOGIN UI
+========================================================= */
+
+/* -------- ROOT CONTAINER -------- */
+
+.pro-login-root {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  padding: 32px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+  color: #020617;
+  background: radial-gradient(circle at top, #e0f2ff, #e5f0ff, #eef5ff);
+  animation: rootFadeIn 0.5s ease-out;
+}
+
+.pro-login-root.dark-theme {
+  background: radial-gradient(circle at top, #020617, #020617 35%, #020617);
+  color: #e5e7eb;
+}
+
+@keyframes rootFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* -------- FLOATING GRADIENT BLOBS (ARCTIC BLUE) -------- */
+
+.pro-gradient {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(60px);
+  opacity: 0.9;
+  pointer-events: none;
+  animation: floatBlob 18s ease-in-out infinite alternate;
+}
+
+.pro-gradient-1 {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  left: -80px;
+  background: radial-gradient(circle, #70c4ff, #4c9fff 55%, #1e40af 80%);
+}
+
+.pro-gradient-2 {
+  width: 460px;
+  height: 460px;
+  bottom: -160px;
+  right: -100px;
+  background: radial-gradient(circle, #5df2ff, #22c1e9 55%, #1d4ed8 80%);
+  animation-delay: 3s;
+}
+
+.pro-gradient-3 {
+  width: 260px;
+  height: 260px;
+  bottom: 12%;
+  left: 18%;
+  background: radial-gradient(circle, #7f9dff, #4f46e5 70%);
+  opacity: 0.6;
+  animation-delay: 6s;
+}
+
+@keyframes floatBlob {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -10px, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-18px, 16px, 0) scale(1.02);
+  }
+}
+
+/* -------- THEME TOGGLE BUTTON -------- */
+
+.theme-toggle-btn {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.3);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  backdrop-filter: blur(20px);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s;
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 42px rgba(15, 23, 42, 0.35);
+}
+
+.pro-login-root.dark-theme .theme-toggle-btn {
+  background: rgba(15, 23, 42, 0.92);
+  color: #e5e7eb;
+}
+
+/* -------- MAIN LAYOUT -------- */
+
+.pro-login-layout {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1140px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* -------- LEFT: HERO + LOTTIE -------- */
+
+.pro-hero {
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.pro-app-title {
+  font-size: 28px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin: 0;
+  background: linear-gradient(90deg, #0f172a, #1d4ed8);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.pro-login-root.dark-theme .pro-app-title {
+  background: linear-gradient(90deg, #93c5fd, #e5e7eb);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.pro-app-title span {
+  background: linear-gradient(90deg, #38bdf8, #6366f1);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.pro-hero-sub {
+  margin: 6px 0 0;
+  font-size: 15px;
+  max-width: 440px;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.pro-hero-sub strong {
+  font-weight: 600;
+}
+
+.pro-hero-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 8px 0 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.pro-hero-list li {
+  margin-top: 4px;
+}
+
+/* Lottie wrapper */
+
+.pro-lottie-wrapper {
+  margin-top: 18px;
+  max-width: 420px;
+  width: 100%;
+  border-radius: 26px;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at top,
+    rgba(248, 250, 252, 0.96),
+    rgba(226, 232, 240, 0.9)
+  );
+  padding: 10px 12px 4px;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.pro-login-root.dark-theme .pro-lottie-wrapper {
+  background: radial-gradient(
+    circle at top,
+    rgba(15, 23, 42, 0.95),
+    rgba(15, 23, 42, 0.9)
+  );
+  border-color: rgba(37, 99, 235, 0.5);
+}
+
+.pro-lottie {
+  width: 100%;
+  height: 260px;
+}
+
+/* -------- RIGHT: GLASSMORPHIC CARD -------- */
+
+.pro-card-wrapper {
+  flex: 0.9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pro-glass-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 26px 24px 22px;
+  border-radius: 24px;
+  background: radial-gradient(
+    circle at top left,
+    rgba(248, 250, 252, 0.96),
+    rgba(226, 232, 240, 0.96)
+  );
+  box-shadow:
+    0 26px 80px rgba(15, 23, 42, 0.5),
+    0 0 0 1px rgba(148, 163, 184, 0.45);
+  backdrop-filter: blur(26px);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  transform: translateY(0);
+  animation: cardFloatIn 0.45s ease-out;
+}
+
+.pro-login-root.dark-theme .pro-glass-card {
+  background: radial-gradient(
+    circle at top left,
+    rgba(15, 23, 42, 0.96),
+    rgba(15, 23, 42, 0.92)
+  );
+  box-shadow:
+    0 26px 90px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(30, 64, 175, 0.65);
+  border-color: rgba(37, 99, 235, 0.6);
+}
+
+@keyframes cardFloatIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* -------- LOGO -------- */
+
+.pro-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pro-logo-symbol {
+  width: 40px;
+  height: 40px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #4f46e5, #22c55e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.pro-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.pro-logo-main {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pro-logo-sub {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* -------- TITLES -------- */
+
+.pro-login-title {
+  font-size: 22px;
+  margin: 6px 0 2px;
+  font-weight: 700;
+}
+
+.pro-login-subtitle {
+  font-size: 13px;
+  opacity: 0.7;
+  margin: 0 0 10px;
+}
+
+/* -------- FORM -------- */
+
+.pro-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.pro-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pro-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.9);
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease,
+    background 0.12s ease, transform 0.06s ease;
+}
+
+.pro-input::placeholder {
+  color: #9ca3af;
+}
+
+.pro-input:focus {
+  border-color: #2563eb;
+  box-shadow:
+    0 0 0 1px rgba(37, 99, 235, 0.9),
+    0 0 0 6px rgba(37, 99, 235, 0.18);
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-0.5px);
+}
+
+.pro-login-root.dark-theme .pro-input {
+  background: rgba(15, 23, 42, 0.96);
+  border-color: rgba(75, 85, 99, 0.95);
+  color: #e5e7eb;
+}
+
+.pro-login-root.dark-theme .pro-input::placeholder {
+  color: #6b7280;
+}
+
+/* -------- REMEMBER ME SWITCH -------- */
+
+.pro-remember {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.remember-text {
+  font-size: 13px;
+}
+
+/* switch base */
+.switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* slider */
+.slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background-color: #cbd5e1;
+  border-radius: 999px;
+  transition: 0.25s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: white;
+  bottom: 3px;
+  left: 3px;
+  border-radius: 50%;
+  transition: 0.25s;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.35);
+}
+
+.switch input:checked + .slider {
+  background: #4f46e5;
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+/* -------- ERROR BOX -------- */
+
+.pro-error {
+  margin-top: 4px;
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 10px 11px;
+  border-radius: 10px;
+  font-size: 13px;
+  border: 1px solid #fecaca;
+}
+
+.pro-login-root.dark-theme .pro-error {
+  background: rgba(127, 29, 29, 0.92);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #fee2e2;
+}
+
+/* -------- LOGIN BUTTON -------- */
+
+.pro-login-btn {
+  width: 100%;
+  margin-top: 4px;
+  padding: 11px;
+  border-radius: 999px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 18px 45px rgba(37, 99, 235, 0.5);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.pro-login-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 20px 50px rgba(37, 99, 235, 0.7);
+  filter: brightness(1.03);
+}
+
+.pro-login-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.6);
+}
+
+.pro-login-btn:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.login-btn-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-top-color: white;
+  animation: loginSpin 0.6s linear infinite;
+}
+
+@keyframes loginSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* -------- FORGOT LINK + SMALL TEXT -------- */
+
+.pro-forgot {
+  text-align: center;
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+
+.text-link-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  font-size: 13px;
+}
+
+.text-link-btn:hover {
+  text-decoration: none;
+}
+
+.pro-login-root.dark-theme .text-link-btn {
+  color: #93c5fd;
+}
+
+.pro-cookie-note {
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* -------- CONTACT ADMIN BUTTON -------- */
+
+.premium-admin-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px;
+  border-radius: 16px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #f9fafb, #e5e7eb);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.2);
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.premium-admin-btn:hover {
+  filter: brightness(1.02);
+}
+
+.pro-login-root.dark-theme .premium-admin-btn {
+  background: radial-gradient(circle at top, #020617, #020617 60%);
+  color: #e5e7eb;
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.9);
+}
+
+/* -------- AI ASSISTANT FAB -------- */
+
+.ai-assistant-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+}
+
+/* If your LoginAssistant uses this panel class */
+.ai-assistant-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 80px;
+  width: 320px;
+  max-height: 420px;
+  background: #0b1220;
+  border-radius: 18px;
+  color: #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* -------- RESET MODAL (PasswordResetModal) -------- */
+
+.reset-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+}
+
+.reset-modal {
+  width: 380px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.98);
+  padding: 20px;
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.9);
+  color: #e5e7eb;
+}
+
+.light-theme .reset-modal {
+  background: #ffffff;
+  color: #111827;
+}
+
+/* -------- RESPONSIVE -------- */
+
+@media (max-width: 960px) {
+  .pro-login-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .pro-hero {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .pro-lottie-wrapper {
+    max-width: 420px;
+  }
+
+  .pro-card-wrapper {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .pro-glass-card {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pro-login-root {
+    padding: 24px 14px;
+  }
+
+  .pro-app-title {
+    font-size: 22px;
+    letter-spacing: 0.14em;
+  }
+
+  .pro-lottie-wrapper {
+    display: none; /* hide animation on very small devices */
+  }
+
+  .pro-glass-card {
+    padding: 22px 18px 18px;
+  }
+}

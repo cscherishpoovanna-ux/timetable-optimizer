@@ -1,0 +1,166 @@
+### 1) Health Check
+GET http://localhost:5000/api/health
+
+
+### 2) Login (Admin)
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+
+### 3) Create Department  (paste token below)
+POST http://localhost:5000/api/departments
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTI1ZDFhYzE1ZjRmMmU0N2U4NjYzZDkiLCJ1c2VybmFtZSI6ImFkbWluIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzY0MDg2NTQyLCJleHAiOjE3NjQ2OTEzNDJ9.lEH4K6DvAbb_d4yx04T4BMDfaig0quovJZOSd4r12OQ
+
+{
+  "name": "CSE",
+  "sections": ["A","B","C"]
+}
+
+
+### 4) Get Departments
+GET http://localhost:5000/api/departments
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTI1ZDFhYzE1ZjRmMmU0N2U4NjYzZDkiLCJ1c2VybmFtZSI6ImFkbWluIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzY0MDg2NTQyLCJleHAiOjE3NjQ2OTEzNDJ9.lEH4K6DvAbb_d4yx04T4BMDfaig0quovJZOSd4r12OQ
+
+
+### 5) Test Lecturers Route
+GET http://localhost:5000/api/lecturers
+
+
+### 6) Create Lecturer
+POST http://localhost:5000/api/lecturers
+Content-Type: application/json
+
+{
+  "name": "Dr. Rajesh",
+  "department": "CSE",
+  "subjects": ["Python", "AI"]
+}
+
+### 7) Get All Lecturers
+GET http://localhost:5000/api/lecturers 
+
+
+### 8) Create Subject
+POST http://localhost:5000/api/subjects
+Content-Type: application/json
+
+{
+  "name": "Data Structures",
+  "code": "CS201",
+  "department": "CSE",
+  "semester": 2,
+  "assignedLecturer": "Dr. Rajesh"
+}
+
+### 9) Get All Subjects
+GET http://localhost:5000/api/subjects
+
+
+### 10) Create Classroom
+POST http://localhost:5000/api/classrooms
+Content-Type: application/json
+
+{
+  "name": "Room 101",
+  "capacity": 60,
+  "type": "theory"
+}
+
+### 11) Get All Classrooms
+GET http://localhost:5000/api/classrooms
+
+
+
+### 12) Create Dummy Timetable
+POST http://localhost:5000/api/timetables
+Content-Type: application/json
+
+{
+  "department": "CSE",
+  "semester": 2
+}
+
+### 13) Get All Timetables
+GET http://localhost:5000/api/timetables 
+
+
+### 14) Generate Timetable (Genetic Algorithm)
+POST http://localhost:5000/api/timetables/generate
+Content-Type: application/json
+
+{
+  "workingDays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  "timeSlots": [
+    "09:00-10:00",
+    "10:00-11:00",
+    "11:10-12:00",
+    "12:00-13:00",
+    "13:45-14:45",
+    "14:45-15:45",
+    "15:45-16:30"
+  ],
+  "populationSize": 60,
+  "generations": 120,
+  "mutationRate": 0.12
+}
+
+
+### 15) Export Timetable as HTML
+GET http://localhost:5000/api/timetables/html/export?department=CSE&semester=2
+
+
+
+### 16) Generate Full Timetable From User Config (NEW)
+POST http://localhost:5000/api/config/generate-from-config
+Content-Type: application/json
+
+{
+  "departments": [
+    {
+      "name": "CSE",
+      "sections": ["A", "B", "C"],
+      "sectionSemesters": {
+        "A": 1,
+        "B": 2,
+        "C": 3
+      }
+    }
+  ],
+
+  "subjects": [
+    { "name": "Python", "code": "PY101", "semester": 1, "department": "CSE", "lecturer": "Dr. Rajesh", "type": "theory" },
+    { "name": "Data Structures", "code": "CS201", "semester": 2, "department": "CSE", "lecturer": "Dr. Rajesh", "type": "theory" },
+    { "name": "AI", "code": "AI301", "semester": 3, "department": "CSE", "lecturer": "Dr. Rajesh", "type": "theory" }
+  ],
+
+  "lecturers": [
+    { "name": "Dr. Rajesh", "subjects": ["Python", "Data Structures", "AI"] }
+  ],
+
+  "classrooms": [
+    { "name": "Room 101", "capacity": 60, "type": "theory" }
+  ],
+
+  "workingDays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  "timeSlots": [
+    "09:00-10:00",
+    "10:00-11:00",
+    "11:10-12:00",
+    "12:00-13:00",
+    "13:45-14:45",
+    "14:45-15:45",
+    "15:45-16:30"
+  ],
+
+  "rules": {
+    "labWeeklyOnce": false,
+    "teacherSingleClassPerSlot": true,
+    "noTeacherTeachesTwoSubjectsSameClass": true
+  }
+}

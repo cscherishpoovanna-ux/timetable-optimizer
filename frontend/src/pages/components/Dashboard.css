@@ -1,0 +1,199 @@
+/* --------------------------------------------
+   PREMIUM DASHBOARD UI (Apple + SaaS Hybrid)
+--------------------------------------------- */
+
+.dashboard-page {
+  padding: 24px;
+  padding-bottom: 60px;
+  animation: fadeIn 0.4s ease;
+}
+
+/* Fade Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------
+   HEADER
+--------------------------------------------- */
+
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(18px);
+  padding: 18px 22px;
+  border-radius: 18px;
+
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+
+  transition: 0.25s ease;
+}
+
+.dark-theme .dash-header {
+  background: rgba(15, 23, 42, 0.5);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dash-title {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.dash-subtitle {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* Pills */
+.dash-pills {
+  display: flex;
+  gap: 10px;
+}
+
+.dash-pill,
+.dash-pill-soft {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(18px);
+}
+
+.dash-pill {
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  color: white;
+}
+
+.dash-pill-soft {
+  background: rgba(0,0,0,0.06);
+}
+
+.dark-theme .dash-pill-soft {
+  background: rgba(255,255,255,0.08);
+}
+
+.dot-online {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+/* --------------------------------------------
+   STAT CARDS (Premium)
+--------------------------------------------- */
+
+.dash-stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.dash-card {
+  padding: 20px;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(0,0,0,0.04);
+  backdrop-filter: blur(18px);
+
+  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+  position: relative;
+
+  transition: 0.2s ease-in-out;
+}
+
+.dark-theme .dash-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255,255,255,0.06);
+}
+
+.dash-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.dash-card-value {
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.dash-card-label {
+  opacity: 0.7;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.dash-card-desc {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 10px;
+}
+
+/* Accent Bars */
+
+.dash-card-accent {
+  width: 6px;
+  height: 45px;
+  border-radius: 6px;
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  opacity: 0.9;
+}
+
+.accent-dept { background: #4f46e5; }
+.accent-lect { background: #06b6d4; }
+.accent-subj { background: #22c55e; }
+.accent-room { background: #f43f5e; }
+
+/* --------------------------------------------
+   CHART GRID
+--------------------------------------------- */
+
+.dash-grid {
+  margin-top: 30px;
+  display: grid;
+  gap: 22px;
+}
+
+/* --------------------------------------------
+   GLASS SYSTEM CARD
+--------------------------------------------- */
+
+.glass-card {
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.dark-theme .glass-card {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.08);
+}
+
+.dash-card-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.tiny-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+  color: white;
+}
